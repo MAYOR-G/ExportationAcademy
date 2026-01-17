@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Exportation Academy | Global Trade Education</title>
+    <meta name="description"
+        content="The Exportation Academy (T.E. Acad) bridges the gap between local production and global trade. We help Nigerian businesses export confidently.">
+
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- 1. DESIGN TOKENS --- */
+        :root {
+            /* Palette: Restrained, Premium, Natural */
+            --color-primary: #064E3B;
+            /* Deep Emerald (Trust, Growth) */
+            --color-primary-hover: #022c22;
+            --color-accent: #10B981;
+            /* Bright Emerald (Highlights) */
+
+            --color-bg-page: #FAFAF9;
+            /* Warm Stone White */
+            --color-bg-surface: #FFFFFF;
+            /* Pure White */
+            --color-bg-subtle: #F5F5F4;
+            /* Light Stone */
+
+            --color-text-title: #1C1917;
+            /* Almost Black */
+            --color-text-body: #57534E;
+            /* Dark Stone Grey */
+            --color-text-muted: #A8A29E;
+            /* Muted Stone */
+
+            --color-border: #E7E5E4;
+            --color-border-hover: #D6D3D1;
+
+            /* Spacing Scale (8px Grid) */
+            --space-1: 0.25rem;
+            /* 4px */
+            --space-2: 0.5rem;
+            /* 8px */
+            --space-3: 0.75rem;
+            /* 12px */
+            --space-4: 1rem;
+            /* 16px */
+            --space-6: 1.5rem;
+            /* 24px */
+            --space-8: 2rem;
+            /* 32px */
+            --space-12: 3rem;
+            /* 48px */
+            --space-16: 4rem;
+            /* 64px */
+            --space-24: 6rem;
+            /* 96px */
+            --space-32: 8rem;
+            /* 128px */
+
+            /* Typography */
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+
+            /* Effects */
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.01);
+            --radius-md: 8px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+
+            /* Animation */
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* --- 2. RESET & BASE --- */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-bg-page);
+            color: var(--color-text-body);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Typography Hierarchy */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-display);
+            color: var(--color-text-title);
+            font-weight: 600;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+        }
+
+        p.lead {
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: var(--color-text-body);
+            max-width: 65ch;
+        }
+
+        .text-overline {
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: var(--space-4);
+            display: block;
+        }
+
+        /* --- 3. UTILITIES & LAYOUT --- */
+        .container {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 var(--space-4);
+        }
+
+        .section {
+            padding: var(--space-24) 0;
+        }
+
+        .section-sm {
+            padding: var(--space-12) 0;
+        }
+
+        .grid {
+            display: grid;
+            gap: var(--space-8);
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .flex-center {
+            align-items: center;
+            justify-content: center;
+        }
+
+        .flex-col {
+            flex-direction: column;
+        }
+
+        .items-center {
+            align-items: center;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+
+        .gap-4 {
+            gap: var(--space-4);
+        }
+
+        .gap-8 {
+            gap: var(--space-8);
+        }
+
+        .mt-4 {
+            margin-top: var(--space-4);
+        }
+
+        .mt-8 {
+            margin-top: var(--space-8);
+        }
+
+        .mb-4 {
+            margin-bottom: var(--space-4);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mx-auto {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- 4. COMPONENTS --- */
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-3) var(--space-6);
+            border-radius: var(--radius-md);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            border: 1px solid transparent;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border-color: var(--color-border);
+            color: var(--color-text-title);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+            background-color: rgba(6, 78, 59, 0.02);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1FAF56;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--color-bg-surface);
+            padding: var(--space-8);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            border-color: var(--color-primary);
+            box-shadow: var(--shadow-xl);
+            transform: translateY(-4px);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(6, 78, 59, 0.08);
+            /* Primary color at 8% opacity */
+            color: var(--color-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-4);
+        }
+
+        .card-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Badge/Tag */
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            background: #ECFDF5;
+            color: var(--color-primary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            border-radius: 100px;
+            gap: 6px;
+        }
+
+        /* --- 5. SECTIONS --- */
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(250, 250, 249, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .header-inner {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--color-text-title);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-mark {
+            width: 32px;
+            height: 32px;
+            background: var(--color-primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .nav-link {
+            padding: 0.5rem 1rem;
+            font-weight: 500;
+            color: var(--color-text-body);
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--color-primary);
+        }
+
+        /* =========================================
+           FIXED HERO SECTION STYLES
+           ========================================= */
+
+        /* 1. The Main Section Container */
+        .hero {
+            /* Increased from 180px to 240px to push writing down */
+            padding-top: 180px;
+            padding-bottom: 4rem;
+            position: relative;
+        }
+
+        /* 2. The Grid Layout (Forces Side-by-Side) */
+        .hero-layout {
+            display: grid;
+            /* 1fr 1fr means: 50% width for text, 50% width for image */
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            /* Vertically centers the text with the image */
+            gap: 4rem;
+            /* Adds space between the text and the image */
+        }
+
+        /* 3. The Slideshow Container */
+        .hero-visual {
+            position: relative;
+            border-radius: 16px;
+            /* Rounded corners */
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            aspect-ratio: 4/3;
+            /* Keeps the rectangular shape */
+
+            /* Sizing & Alignment */
+            width: 100%;
+            max-width: 600px;
+            /* Keeps it professional, not too huge */
+            margin-left: auto;
+            /* Aligns image to the right side */
+
+            /* Slideshow Grid Setup */
+            display: grid;
+            grid-template-areas: "stack";
+        }
+
+        /* 4. The Images & Animation */
+        .hero-visual img {
+            grid-area: stack;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transform: scale(1);
+            animation: imageCycle 9s linear infinite;
+        }
+
+        /* Animation Timers */
+        .hero-visual img:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .hero-visual img:nth-child(2) {
+            animation-delay: 3s;
+        }
+
+        .hero-visual img:nth-child(3) {
+            animation-delay: 6s;
+        }
+
+        /* The Zoom/Fade Motion */
+        @keyframes imageCycle {
+            0% {
+                opacity: 0;
+                transform: scale(1);
+            }
+
+            5% {
+                opacity: 1;
+            }
+
+            33% {
+                opacity: 1;
+            }
+
+            38% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(1.1);
+            }
+        }
+
+        /* 5. Mobile Settings (Only stacks on small screens) */
+        @media (max-width: 960px) {
+            .hero-layout {
+                grid-template-columns: 1fr;
+                /* Changes to 1 column on phones */
+                text-align: center;
+            }
+
+            .hero-visual {
+                margin: 2rem auto 0 auto;
+                /* Centers image on mobile */
+            }
+
+            .hero {
+                padding-top: 140px;
+                /* Less space needed on mobile */
+            }
+        }
+
+        /* Timeline / Journey */
+        .journey-list {
+            position: relative;
+            padding-left: var(--space-8);
+            border-left: 2px solid var(--color-border);
+        }
+
+        .journey-item {
+            position: relative;
+            padding-bottom: var(--space-8);
+        }
+
+        .journey-item::before {
+            content: '';
+            position: absolute;
+            left: -39px;
+            /* adjust based on border width and padding */
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--color-bg-page);
+            border: 3px solid var(--color-primary);
+        }
+
+        /* CAC Certificate Strip */
+        .cert-strip {
+            background: white;
+            border-top: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+            padding: var(--space-8) 0;
+            overflow: hidden;
+        }
+
+        .cert-grid {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-12);
+            flex-wrap: wrap;
+            opacity: 0.6;
+            filter: grayscale(100%);
+            transition: all 0.3s;
+        }
+
+        .cert-grid:hover {
+            opacity: 1;
+            filter: grayscale(0%);
+        }
+
+        .cert-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            font-weight: 600;
+            font-size: 1.125rem;
+            color: var(--color-text-muted);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--color-text-title);
+            /* Dark footer */
+            color: white;
+            padding: var(--space-16) 0 var(--space-8);
+        }
+
+        .footer-link {
+            color: #A8A29E;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.2s;
+        }
+
+        .footer-link:hover {
+            color: white;
+        }
+
+        /* Mobile */
+        .mobile-menu-btn {
+            display: none;
+        }
+
+        @media (max-width: 960px) {
+
+            .hero-layout,
+            .grid-2,
+            .grid-3,
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-desktop {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                border: none;
+                background: none;
+                font-size: 1.5rem;
+            }
+
+            .hero {
+                padding-top: 120px;
+                text-align: center;
+            }
+
+            .hero-layout {
+                gap: var(--space-8);
+            }
+        }
+
+        /* --- CERTIFICATE CAROUSEL STYLES --- */
+        .cert-section {
+            padding: 4rem 0;
+            background: #ffffff;
+            /* White background to make certs pop */
+            overflow: hidden;
+            /* Hides the scrollbar */
+            text-align: center;
+        }
+
+        .cert-header {
+            margin-bottom: 3rem;
+        }
+
+        /* The Window: Masking the edges */
+        .slider {
+            height: 150px;
+            /* Adjust height based on your cert images */
+            margin: auto;
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+        }
+
+        /* The Magic Fade Effect (Left & Right) */
+        .slider::before,
+        .slider::after {
+            background: linear-gradient(to right, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
+            content: "";
+            height: 150px;
+            position: absolute;
+            width: 150px;
+            /* Width of the fade */
+            z-index: 2;
+        }
+
+        .slider::before {
+            left: 0;
+            top: 0;
+        }
+
+        .slider::after {
+            right: 0;
+            top: 0;
+            transform: rotate(180deg);
+        }
+
+        /* The Track: Holds the images */
+        .slide-track {
+            -webkit-animation: scroll 30s linear infinite;
+            animation: scroll 30s linear infinite;
+            display: flex;
+            width: calc(250px * 10);
+            /* 250px x Total number of slides (Original + Duplicate) */
+        }
+
+        /* Individual Slide */
+        .slide {
+            height: 150px;
+            width: 250px;
+            /* Width of one slide space */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+            /* Space between certs */
+        }
+
+        .slide img {
+            max-width: 100%;
+            max-height: 100%;
+            filter: grayscale(100%);
+            /* Make them B&W initially for style */
+            opacity: 0.7;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            /* Subtle shadow */
+            border-radius: 8px;
+        }
+
+        /* Hover Effect: Color comes back & slight zoom */
+        .slide img:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* The Animation Engine */
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(calc(-250px * 5));
+            }
+
+            /* Move by width of 5 original slides */
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger Delays */
+        .delay-100 {
+            transition-delay: 0.1s;
+        }
+
+        .delay-200 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-300 {
+            transition-delay: 0.3s;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#" class="logo">
+                <img src="https://i.ibb.co/zWVYQtBm/Whats-App-Image-2026-01-16-at-20-42-10.jpg" alt="T.E. Acad Logo"
+                    style="height: 40px; width: auto; margin-right: 10px;">
+                T.E.Acad
+            </a>
+            <nav class="nav-desktop">
+                <a href="#services" class="nav-link">Training & Services</a>
+                <a href="#about" class="nav-link">About & Mission</a>
+                <a href="#compliance" class="nav-link">Compliance</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <a href="https://wa.me/2349057243423" target="_blank" class="btn btn-outline"
+                    style="border-radius: 100px; padding: 0.5rem 1rem; font-size: 0.875rem;">
+                    Let's Talk
+                </a>
+                <a href="#contact" class="btn btn-primary nav-desktop">Get Started</a>
+                <button class="mobile-menu-btn">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container hero-layout">
+            <div class="hero-content reveal">
+                <span class="text-overline">The Exportation Academy</span>
+                <h1>Move From Local Seller to <span style="color: var(--color-primary)">Global Exporter</span></h1>
+                <p class="lead mt-4 mb-4">
+                    We bridge the gap between Nigerian production and international trade. Get the practical training,
+                    compliance support, and trusted connections you need to export confidently.
+                </p>
+                <div class="flex gap-4" style="flex-wrap: wrap; justify-content: flex-start;">
+                    <a href="#contact" class="btn btn-primary">
+                        Send a DM to Start
+                    </a>
+                </div>
+                <div class="mt-4 flex items-center gap-4">
+                    <span class="tag">Trusted by 100+ Businesses</span>
+                    <span style="font-size: 0.875rem; color: var(--color-text-muted);">Fully Registered LLC</span>
+                </div>
+            </div>
+
+            <div class="hero-visual reveal delay-200">
+                <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=2070&auto=format&fit=crop"
+                    alt="Export Slide 1">
+
+                <img src="https://i.ibb.co/qYjfbvR4/Whats-App-Image-2026-01-16-at-21-35-31.jpg" alt="Export Slide 2">
+
+                <img src="https://i.ibb.co/zWVYQtBm/Whats-App-Image-2026-01-16-at-20-42-10.jpg" alt="Export Slide 3">
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATES STRIP -->
+    <div class="cert-strip">
+        <div class="container">
+            <div class="cert-grid">
+                <div class="cert-item"><span style="font-size: 1.5rem;">🏛️</span> CAC Registered</div>
+                <div class="cert-item"><span style="font-size: 1.5rem;">📦</span> NEPC Certified</div>
+                <div class="cert-item"><span style="font-size: 1.5rem;">📜</span> SCUML Compliant</div>
+                <div class="cert-item"><span style="font-size: 1.5rem;">🌍</span> Global Trade Partners</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section id="services" class="section">
+        <div class="container">
+            <div class="text-center mx-auto mb-4 reveal" style="max-width: 700px;">
+                <span class="text-overline">What We Do</span>
+                <h2>Comprehensive Export Support</h2>
+                <p class="lead mt-4">We don't just teach; we prepare your business for the international stage with a
+                    suite of professional services.</p>
+            </div>
+
+            <div class="grid grid-3 mt-8">
+                <!-- Service 1 -->
+                <div class="card reveal delay-100">
+                    <div class="card-icon">
+                        <svg fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z" />
+                        </svg>
+                    </div>
+                    <h3>Export Training</h3>
+                    <p style="margin-top: 0.5rem; color: var(--color-text-body);">Practical, step-by-step education on
+                        sourcing, packaging, documentation, and finding international buyers.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="card reveal delay-200">
+                    <div class="card-icon">
+                        <svg fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd"
+                                d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a1 1 0 100-2 1 1 0 000 2z"
+                                clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <h3>Consultancy</h3>
+                    <p style="margin-top: 0.5rem; color: var(--color-text-body);">One-on-one audits to prepare your
+                        product and business processes for export readiness and compliance.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="card reveal delay-300">
+                    <div class="card-icon">
+                        <svg fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" />
+                            <path
+                                d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" />
+                        </svg>
+                    </div>
+                    <h3>Market Access</h3>
+                    <p style="margin-top: 0.5rem; color: var(--color-text-body);">Direct connections to foreign buyers,
+                        distributors, and strategies to position your brand globally.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cert-section">
+        <div class="container">
+            <div class="cert-header reveal">
+                <span class="text-overline">Valid & Recognized</span>
+                <h2>Get Certified</h2>
+                <p class="lead mx-auto" style="max-width: 600px; margin-top: 1rem;">
+                    Upon completion, you earn industry-recognized certifications that validate your expertise to
+                    international buyers.
+                </p>
+            </div>
+
+            <div class="slider">
+                <div class="slide-track">
+
+                    <div class="slide">
+                        <img src="https://i.ibb.co/7x529dVF/Whats-App-Image-2026-01-16-at-20-42-08.jpg"
+                            alt="Certificate 1">
+                    </div>
+                    <div class="slide">
+                        <img src="https://i.ibb.co/7t2bSK51/Whats-App-Image-2026-01-16-at-20-42-09-1.jpg"
+                            alt="Certificate 2">
+                    </div>
+                    <div class="slide">
+                        <img src="https://i.ibb.co/FbK3TQcj/Whats-App-Image-2026-01-16-at-20-42-09-2.jpg"
+                            alt="Certificate 3">
+                    </div>
+                    <div class="slide">
+                        <img src="https://i.ibb.co/hFm58rYW/Whats-App-Image-2026-01-16-at-20-42-09.jpg"
+                            alt="Certificate 4">
+                    </div>
+                    <div class="slide">
+                        <img src="https://i.ibb.co/zWVYQtBm/Whats-App-Image-2026-01-16-at-20-42-10.jpg"
+                            alt="Certificate 5">
+                    </div>
+
+                    <div class="slide">
+                        <img src="https://i.ibb.co/7x529dVF/Whats-App-Image-2026-01-16-at-20-42-08.jpg"
+                            alt="Certificate 1">
+                    </div>
+                    <div class="slide">
+                        <img src="https://i.ibb.co/7t2bSK51/Whats-App-Image-2026-01-16-at-20-42-09-1.jpg"
+                            alt="Certificate 2">
+                    </div>
+                    <div class="slide">
+                        <img src="https://i.ibb.co/FbK3TQcj/Whats-App-Image-2026-01-16-at-20-42-09-2.jpg"
+                            alt="Certificate 3">
+                    </div>
+                    <div class="slide">
+                        <img src="https://i.ibb.co/hFm58rYW/Whats-App-Image-2026-01-16-at-20-42-09.jpg"
+                            alt="Certificate 4">
+                    </div>
+                    <div class="slide">
+                        <img src="https://i.ibb.co/zWVYQtBm/Whats-App-Image-2026-01-16-at-20-42-10.jpg"
+                            alt="Certificate 5">
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPORT JOURNEY -->
+    <section class="section" style="background-color: var(--color-bg-subtle);">
+        <div class="container grid-2">
+            <div class="reveal">
+                <span class="text-overline">The Journey</span>
+                <h2>Your Path to Export Success</h2>
+                <div class="journey-list mt-8">
+                    <div class="journey-item">
+                        <h3>01. Fundamentals & Sourcing</h3>
+                        <p>Understand the trade. Learn to source high-quality produce from local farmers and
+                            manufacturers.</p>
+                    </div>
+                    <div class="journey-item">
+                        <h3>02. Packaging & Standards</h3>
+                        <p>Package for the world. Meet international labeling and quality standards to ensure zero
+                            rejections.</p>
+                    </div>
+                    <div class="journey-item">
+                        <h3>03. Documentation & Logistics</h3>
+                        <p>Master the paperwork. Navigate ports, pricing, shipping, and customs seamlessly.</p>
+                    </div>
+                    <div class="journey-item" style="border-left: transparent;">
+                        <h3>04. Global Connection</h3>
+                        <p>Secure the buyer. Close deals and receive payments in foreign currency.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal delay-200" style="align-self: center;">
+                <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=2070&auto=format&fit=crop"
+                    style="border-radius: var(--radius-lg); box-shadow: var(--shadow-xl);" alt="Shipping Logistics">
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- COMPLIANCE FOCUS -->
+    <section id="compliance" class="section">
+        <div class="container">
+            <div class="card"
+                style="background: var(--color-primary); color: white; border: none; padding: var(--space-12);">
+                <div class="grid-2" style="align-items: center;">
+                    <div class="reveal">
+                        <h2 style="color: white; margin-bottom: 1rem;">Legitimacy is Non-Negotiable.</h2>
+                        <p style="color: rgba(255,255,255,0.9); font-size: 1.25rem;">
+                            International buyers do not trade with ghosts. You need a registered business, a corporate
+                            account, and proper documentation.
+                        </p>
+                        <p style="margin-top: 1rem; color: rgba(255,255,255,0.8);">
+                            We handle your CAC Registration (LLC), TIN, and SCUML compliance so you are ready for
+                            business.
+                        </p>
+                        <div class="mt-8">
+                            <a href="#contact" class="btn"
+                                style="background: white; color: var(--color-primary);">Register Your Business</a>
+                        </div>
+                    </div>
+                    <div class="reveal delay-100 flex-center"
+                        style="background: rgba(255,255,255,0.1); border-radius: 12px; padding: 2rem;">
+                        <img src="https://i.ibb.co/zW1ddCKv/Whats-App-Image-2026-01-15-at-20-14-30.jpg"
+                            alt="CAC Certificate of Incorporation – The Exportation Academy LTD"
+                            style="max-width: 100%; height: auto; display: block;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOUNDER / CEO SECTION -->
+    <section id="about" class="section">
+        <div class="container grid-2" style="align-items: center;">
+            <div class="reveal">
+                <!-- CEO Image Placeholder -->
+                <div
+                    style="aspect-ratio: 1/1; max-width: 680px; background-color: #E7E5E4; border-radius: 20px; overflow: hidden; position: relative;">
+                    <img src="https://i.ibb.co/HLHVSKv7/Gemini-Generated-Image-whsrxuwhsrxuwhsr.png"
+                        alt="CEO Placeholder" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+            </div>
+            <div class="reveal delay-100">
+                <span class="text-overline">The Leadership</span>
+                <h2>Guided by Experience</h2>
+                <h4 style="color: var(--color-primary); margin-top: 0.5rem; margin-bottom: 1.5rem;">The Lead Consultant
+                </h4>
+                <p class="lead">
+                    "My mission is simple: to help 1,000 Nigerian businesses access the global market every year.
+                    Exportation is not just about selling; it's about building a brand that the world trusts."
+                </p>
+                <div class="mt-8 flex gap-8">
+                    <div>
+                        <h3 style="color: var(--color-primary); font-size: 2rem;">5+</h3>
+                        <p>Years Experience</p>
+                    </div>
+                    <div>
+                        <h3 style="color: var(--color-primary); font-size: 2rem;">100+</h3>
+                        <p>Successful Students</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMMUNITY & CONTACT -->
+    <section id="contact" class="section-sm" style="background-color: var(--color-bg-page);">
+        <div class="container" style="max-width: 800px;">
+            <div class="card text-center reveal">
+                <span class="text-overline">Join the Academy</span>
+                <h2 class="mb-4">Ready to Export?</h2>
+                <p class="lead mx-auto mb-4" style="font-size: 1rem;">
+                    We vet every client to ensure they are ready for the rigor of international trade. Send us a message
+                    to check your eligibility and start your journey.
+                </p>
+
+                <div style="background: var(--color-bg-subtle); padding: 2rem; border-radius: 12px; margin-top: 2rem;">
+                    <div style="font-weight: 600; margin-bottom: 0.5rem;">Contact for Enquiries</div>
+                    <div style="font-size: 1.25rem; color: var(--color-primary); font-weight: 700;">
+                        09057243423</div>
+                    <div style="margin-bottom: 1.5rem;">Send Us a Message</div>
+
+                    <div class="flex flex-col gap-4" style="max-width: 300px; margin: 0 auto;">
+                        <a href="https://wa.me/2349057243423" class="btn btn-whatsapp" style="width: 100%;">
+                            Chat on WhatsApp
+                        </a>
+                        <a href="mailto:thexportationacad@gmail.com" class="btn btn-primary" style="width: 100%;">
+                            Send us an email
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="grid grid-3">
+                <div>
+                    <h3 style="color: white; font-size: 1.25rem;">The Exportation Academy</h3>
+                    <p style="color: #A8A29E; margin-top: 1rem; max-width: 300px;">
+                        Building the next generation of African global exporters.
+                    </p>
+                </div>
+                <div>
+                    <h4 style="color: white; font-size: 1rem; margin-bottom: 1rem;">Quick Links</h4>
+                    <a href="#services" class="footer-link">Training</a>
+                    <a href="#compliance" class="footer-link">CAC Registration</a>
+                    <a href="#about" class="footer-link">About Us</a>
+                </div>
+                <div>
+                    <h4 style="color: white; font-size: 1rem; margin-bottom: 1rem;">Connect</h4>
+                    <a href="https://wa.me/2349057243423" class="footer-link">WhatsApp</a>
+                    <a href="https://www.instagram.com/thexportation_academy" class="footer-link">Instagram</a>
+                    <a href="mailto:thexportationacad@gmail.com" class="footer-link">Email Us</a>
+                </div>
+            </div>
+            <div
+                style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 3rem; padding-top: 1.5rem; text-align: center; color: #57534E; font-size: 0.875rem;">
+                &copy; 2024 The Exportation Academy LTD. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVITY -->
+    <script>
+        // Scroll Reveal Animation
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Mobile Menu Toggle
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        const nav = document.querySelector('.nav-desktop');
+
+        let isMenuOpen = false;
+
+        menuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                // Determine mobile menu styling dynamically or toggle a class
+                // Simple inline overlay for demonstration
+                const overlay = document.createElement('div');
+                overlay.id = 'mobile-menu-overlay';
+                overlay.style.position = 'fixed';
+                overlay.style.top = '80px';
+                overlay.style.left = '0';
+                overlay.style.width = '100%';
+                overlay.style.height = 'calc(100vh - 80px)';
+                overlay.style.background = 'white';
+                overlay.style.padding = '2rem';
+                overlay.style.display = 'flex';
+                overlay.style.flexDirection = 'column';
+                overlay.style.gap = '1.5rem';
+                overlay.style.zIndex = '999';
+
+                overlay.innerHTML = `
+                    <a href="#services" class="nav-link" style="font-size: 1.25rem;">Services</a>
+                    <a href="#compliance" class="nav-link" style="font-size: 1.25rem;">Compliance</a>
+                    <a href="#about" class="nav-link" style="font-size: 1.25rem;">About</a>
+                    <a href="#contact" class="nav-link" style="font-size: 1.25rem;">Contact</a>
+                    <a href="https://wa.me/2349057243423" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                `;
+
+                document.body.appendChild(overlay);
+                overlay.querySelectorAll('a').forEach(a => {
+                    a.addEventListener('click', () => {
+                        document.body.removeChild(overlay);
+                        isMenuOpen = false;
+                    });
+                });
+            } else {
+                const existing = document.getElementById('mobile-menu-overlay');
+                if (existing) document.body.removeChild(existing);
+            }
+        });
+    </script>
+</body>
+
+</html>
